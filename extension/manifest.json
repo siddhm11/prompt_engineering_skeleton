@@ -3,7 +3,7 @@
   "name": "Prompt Memory: Context-Aware Prompt Enhancer for ChatGPT, Claude & Gemini",
   "short_name": "Prompt Memory",
   "version": "4.13.0",
-  "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
+  "description": "Stop repeating yourself to AI. Press ⊕ and your rough draft becomes a clear prompt, with the details you've saved already in it.",
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
