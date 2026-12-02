@@ -41,8 +41,8 @@ added later.
 
 ## 2. Store listing tab
 
-**Name:** `Prompt Memory: Prompt Improver for ChatGPT, Claude & Gemini`
-(from the manifest's `name`, 58 characters; `short_name` stays `Prompt Memory`
+**Name:** `Prompt Memory: Context-Aware Prompt Enhancer for ChatGPT, Claude & Gemini`
+(from the manifest's `name`, 73 of 75 characters; `short_name` stays `Prompt Memory`
 for the toolbar. The store title comes from the uploaded ZIP, so a rename
 needs a new version.)
 

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Prompt Memory: Prompt Improver for ChatGPT, Claude & Gemini",
+  "name": "Prompt Memory: Context-Aware Prompt Enhancer for ChatGPT, Claude & Gemini",
   "short_name": "Prompt Memory",
   "version": "4.13.0",
   "description": "Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.",
