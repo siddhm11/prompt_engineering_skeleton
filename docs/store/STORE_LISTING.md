@@ -41,7 +41,10 @@ added later.
 
 ## 2. Store listing tab
 
-**Name:** `Prompt Memory`
+**Name:** `Prompt Memory: Prompt Improver for ChatGPT, Claude & Gemini`
+(from the manifest's `name`, 58 characters; `short_name` stays `Prompt Memory`
+for the toolbar. The store title comes from the uploaded ZIP, so a rename
+needs a new version.)
 
 **Summary** (= manifest `description`, max 132 characters; already set on
 this branch; it used to say "Free, with your own API key", but 4.12.0 leads
