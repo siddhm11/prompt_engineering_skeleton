@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- Source of the five store screenshots (1280x800). Open with ?s=1 … ?s=5.
+     Render: python docs/store/src/render_screens.py
+     Same layout as the promo video: a big caption on the left, the extension's
+     own card on the right, large enough to read at store size. Wording on the
+     card is the extension's own (content.js, popup.html). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #080a09; --text: #eef2f0; --text-2: #a7b0ac; --text-3: #6f7975;
+    --mint: #50c8a8; --ink: #04211a; --warm: #e58a63; --violet: #6a5ae0;
+    --line: rgba(255,255,255,.12); --card: #111413; --raise: #1a1e1d;
+  }
+  html, body { width: 1280px; height: 800px; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Geist', sans-serif; }
+  .shot { display: none; position: relative; width: 1280px; height: 800px; overflow: hidden;
+    background:
+      radial-gradient(52% 60% at 6% 0%, rgba(80,200,168,.30), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgba(106,90,224,.34), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0) 0 0 / 26px 26px,
+      var(--bg); }
+  body[data-s="1"] #s1, body[data-s="2"] #s2, body[data-s="3"] #s3, body[data-s="4"] #s4, body[data-s="5"] #s5 { display: block; }
+
+  /* caption column */
+  .cap { position: absolute; left: 72px; top: 0; bottom: 0; width: 420px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { position: absolute; left: 72px; top: 56px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .brand .mk { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #3cc6a3, #6a5ae0); display: grid; place-items: center; }
+  .step { font-family: 'Geist Mono', monospace; font-size: 15px; letter-spacing: .14em; color: var(--mint); margin-bottom: 22px; }
+  h1 { font-size: 58px; line-height: 1.04; font-weight: 700; letter-spacing: -.035em; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #5fd8b6, #8b7cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 26px; font-size: 22px; line-height: 1.45; color: var(--text-2); }
+  .sub b { color: var(--text); font-weight: 600; }
+  .dots { position: absolute; left: 72px; bottom: 56px; display: flex; gap: 8px; }
+  .dots i { width: 34px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); }
+  .dots i.on { background: var(--mint); }
+  .sites { position: absolute; left: 72px; bottom: 50px; font-family: 'Geist Mono', monospace; font-size: 15px; color: var(--text-3); }
+
+  /* browser frame on the right, bleeding off the edge */
+  .win { position: absolute; left: 540px; top: 92px; width: 800px; height: 616px; border-radius: 18px 0 0 18px;
+    background: #141716; border: 1px solid var(--line); border-right: 0; overflow: hidden;
+    box-shadow: 0 50px 100px -30px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.05); }
+  .bar { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid rgba(255,255,255,.06); background: #101312; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; }
+  .bar .url { margin-left: 16px; width: 320px; height: 24px; border-radius: 12px; background: rgba(255,255,255,.06); }
+  .page { position: absolute; inset: 46px 0 0 0; }
+
+  /* chat bits */
+  .msg { position: absolute; font-size: 19px; line-height: 1.55; color: #d7dcda; }
+  .msg.you { right: 60px; max-width: 420px; padding: 14px 20px; border-radius: 20px; background: #26302d; }
+  .composer { position: absolute; left: 40px; width: 680px; bottom: 34px; min-height: 76px; display: flex; align-items: center; gap: 16px;
+    padding: 18px 18px 18px 26px; border-radius: 24px; background: #1f2322; border: 1px solid var(--line); font-size: 20px; color: var(--text-2); }
+  .composer p { flex: 1; }
+  .composer .send { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--warm); display: grid; place-items: center; color: #fff; font-size: 20px; }
+  .squig { text-decoration: underline wavy #e5636a; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+  .pm-btn { position: absolute; right: 40px; bottom: 132px; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #3cc6a3, #6a5ae0);
+    display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(80,200,168,.18), 0 14px 30px -10px rgba(0,0,0,.8); }
+
+  /* the rewrite card */
+  .card { position: absolute; left: 40px; width: 680px; border-radius: 20px; background: var(--card); border: 1px solid rgba(255,255,255,.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 60px -24px rgba(0,0,0,.9); padding: 22px 26px 18px; }
+  .head { display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 14px; letter-spacing: .1em; color: var(--text-2); }
+  .head .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(80,200,168,.2); }
+  .head .sp { flex: 1; }
+  .chipc { font-family: 'Geist', sans-serif; letter-spacing: 0; font-size: 14px; color: var(--text); padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(80,200,168,.45); background: rgba(80,200,168,.1); }
+  .nav { font-family: 'Geist', sans-serif; letter-spacing: 0; font-size: 15px; color: var(--text-2); }
+  .nav b { color: var(--text); font-weight: 600; }
+  .min { width: 14px; height: 2px; background: var(--text-3); margin-left: 6px; }
+  .text { margin-top: 16px; font-size: 22px; line-height: 1.5; color: var(--text); }
+  .text mark { background: rgba(80,200,168,.18); color: #a6f2dc; border-radius: 5px; padding: 1px 4px; }
+  .used { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 10px; }
+  .used li { list-style: none; display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--text); }
+  .used li .s { color: var(--mint); }
+  .used li .n { flex: 1; }
+  .used li .x { font-size: 15px; color: var(--text-3); }
+  .used .tag { font-size: 13px; color: var(--text-3); font-family: 'Geist Mono', monospace; letter-spacing: .06em; }
+  .acts { margin-top: 18px; display: flex; align-items: center; gap: 6px; }
+  .rep { padding: 11px 20px; border-radius: 12px; background: var(--mint); color: var(--ink); font-size: 17px; font-weight: 600; }
+  .sty { padding: 11px 14px; border-radius: 12px; font-size: 17px; font-weight: 500; color: var(--text); }
+  .sty span { color: var(--mint); margin-right: 6px; }
+  .sty.hot { background: rgba(80,200,168,.12); box-shadow: inset 0 0 0 1px rgba(80,200,168,.5); }
+  .ico { width: 36px; height: 36px; display: grid; place-items: center; color: var(--text-2); font-size: 17px; }
+  .sep { width: 1px; height: 26px; background: rgba(255,255,255,.1); margin: 0 6px; }
+
+  /* callouts */
+  .note { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; font-size: 17px; font-weight: 500;
+    background: #f4f7f6; color: #0b1512; box-shadow: 0 18px 40px -14px rgba(0,0,0,.8); white-space: nowrap; }
+  .note i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .cursor { position: absolute; width: 26px; height: 26px; }
+  .memlabel { position: absolute; left: 40px; top: 28px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .14em; color: var(--text-3); }
+  .mem { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 20px 12px 16px; border-radius: 999px; background: #f4f7f6; color: #0b1512;
+    font-size: 18px; font-weight: 600; white-space: nowrap; box-shadow: 0 16px 36px -14px rgba(0,0,0,.9); z-index: 2; }
+  .mem i { width: 11px; height: 11px; border-radius: 50%; }
+  .arrow { position: absolute; left: 40px; top: 124px; font-family: 'Geist Mono', monospace; font-size: 14px; letter-spacing: .06em; color: var(--mint); }
+  .text mark.w { background: rgba(229,138,99,.2); color: #ffc7ad; }
+</style>
+</head>
+<body>
+<script>document.body.dataset.s = new URLSearchParams(location.search).get('s') || '1';</script>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="plus" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 16v16M16 24h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="cur" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.6L9.5 21z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- 1 · context -->
+<section class="shot" id="s1">
+  <div class="brand"><span class="mk"><svg width="24" height="24"><use href="#plus"/></svg></span>Prompt Memory</div>
+  <div class="cap">
+    <p class="step">01 · REWRITE</p>
+    <h1>Stop repeating yourself <em>to AI.</em></h1>
+    <p class="sub">Write it rough and press <b>⊕</b>. Prompt Memory adds the details you have saved and turns it into a clear prompt.</p>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="win"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url"></span></div>
+    <div class="page">
+      <p class="memlabel">YOUR SAVED DETAILS</p>
+      <div class="mem" id="m1" style="left:40px; top:62px"><i style="background:var(--mint)"></i>I'm vegetarian</div>
+      <div class="mem" id="m2" style="left:290px; top:62px"><i style="background:var(--warm)"></i>Travel budget: under $600</div>
+      <p class="arrow">↓ added to your prompt</p>
+      <div class="card" style="top:168px">
+        <p class="head"><span class="dot"></span>REWRITE · DEEP<span class="sp"></span><span class="chipc">Context · 2</span><span class="min"></span></p>
+        <p class="text">Plan a relaxed 4-day trip to Goa for me. <mark id="k1">I'm vegetarian</mark>, so suggest good places to eat, and <mark id="k2" class="w">keep the total under $600</mark>, including where to stay.</p>
+        <div class="acts"><span class="rep">Replace draft</span><span class="sty"><span>✦</span>Shorter</span><span class="sty"><span>✦</span>Open-ended</span></div>
+      </div>
+      <div class="composer"><p>plan a <span class="squig">goa</span> trip 4 days</p><span class="send">↑</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · styles + versions -->
+<section class="shot" id="s2">
+  <div class="brand"><span class="mk"><svg width="24" height="24"><use href="#plus"/></svg></span>Prompt Memory</div>
+  <div class="cap">
+    <p class="step">02 · STYLES</p>
+    <h1>Not quite right? <em>Try another version.</em></h1>
+    <p class="sub">Make it <b>shorter</b>, add <b>more detail</b>, or keep it <b>open-ended</b>. Every version stays on the card, and your draft changes only when you choose.</p>
+  </div>
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="win"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url"></span></div>
+    <div class="page">
+      <div class="card" style="top:60px">
+        <p class="head"><span class="dot"></span>REWRITE · SHORTER<span class="sp"></span><span class="nav">‹ <b>2</b> of 3 ›</span><span class="min"></span></p>
+        <p class="text">Explain why my Python script throws a KeyError when it reads a dictionary, and show the simplest way to fix it.</p>
+        <div class="acts"><span class="rep">Replace draft</span><span class="sty hot"><span>✦</span>More detail</span><span class="sty"><span>✦</span>Open-ended</span></div>
+      </div>
+      <div class="note" style="left:300px; top:330px"><i style="background:var(--mint)"></i>3 versions on one card. Go back any time.</div>
+      <div class="composer"><p>why does my python thing keep saying <span class="squig">keyerror</span></p><span class="send">↑</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · save as context -->
+<section class="shot" id="s3">
+  <div class="brand"><span class="mk"><svg width="24" height="24"><use href="#plus"/></svg></span>Prompt Memory</div>
+  <div class="cap">
+    <p class="step">03 · SAVE</p>
+    <h1>Save it once. <em>Never type it again.</em></h1>
+    <p class="sub">Highlight anything in a chat and save it. Your next prompts can use it.</p>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="win"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url"></span></div>
+    <div class="page">
+      <div class="msg you" style="top:30px">here are 3 emails i wrote. how would you describe my writing style?</div>
+      <div class="msg" style="left:40px; top:120px; width:680px">You write the way you talk: warm, direct and to the point. A few things stand out.</div>
+      <div class="msg you" style="top:226px">sum it up in one line i can reuse</div>
+      <div class="msg" style="left:40px; top:316px; width:680px"><span style="background:#3557c9; color:#fff; padding:2px 0; box-decoration-break:clone; -webkit-box-decoration-break:clone">My writing style: friendly and direct, short sentences, no jargon, and I sign off with “Cheers, Priya”.</span></div>
+      <div class="note" style="left:248px; top:404px; background:var(--mint); color:var(--ink); font-weight:600"><span style="font-size:20px">＋</span>Save as context</div>
+      <svg class="cursor" style="left:420px; top:434px"><use href="#cur"/></svg>
+      <div class="note" style="left:350px; top:486px; background:#1f2322; color:var(--text); border:1px solid var(--line)"><i style="background:var(--mint)"></i>Saved to your library<span style="color:var(--mint); margin-left:10px">Undo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · // library -->
+<section class="shot" id="s4">
+  <div class="brand"><span class="mk"><svg width="24" height="24"><use href="#plus"/></svg></span>Prompt Memory</div>
+  <div class="cap">
+    <p class="step">04 · REUSE</p>
+    <h1>Your favourite prompts, <em>one // away.</em></h1>
+    <p class="sub">Type <b>//</b> in any chat to drop in a prompt you have saved. No more copying and pasting.</p>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="win"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url"></span></div>
+    <div class="page">
+      <div class="card" style="top:96px; left:110px; width:560px; padding:16px 16px 12px">
+        <p class="head" style="font-size:14px"><span style="color:var(--mint); letter-spacing:.02em">//</span><span class="sp"></span><span style="letter-spacing:.02em; color:var(--text-3)">Enter insert · Tab attach · esc</span></p>
+        <ul style="margin-top:12px; display:grid; gap:6px; list-style:none">
+          <li style="padding:12px 14px; border-radius:12px; background:rgba(80,200,168,.12); box-shadow:inset 0 0 0 1px rgba(80,200,168,.4)"><p style="font-size:18px; font-weight:600">Summarise for me</p><p style="margin-top:4px; font-size:15px; color:var(--text-2)">Summarise this in 5 bullet points a busy person can skim…</p></li>
+          <li style="padding:12px 14px"><p style="font-size:18px; font-weight:600">Review my code</p><p style="margin-top:4px; font-size:15px; color:var(--text-2)">Review this like a senior engineer: bugs first, then readability…</p></li>
+          <li style="padding:12px 14px"><p style="font-size:18px; font-weight:600">Fix my grammar</p><p style="margin-top:4px; font-size:15px; color:var(--text-2)">Correct the spelling and grammar, but keep my words and tone…</p></li>
+        </ul>
+      </div>
+      <div class="composer"><p style="color:var(--text)">Here's the article from my bank. <span style="color:var(--mint)">//</span><span style="display:inline-block; width:2px; height:22px; background:var(--text); vertical-align:-4px; margin-left:2px"></span></p><span class="send">↑</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · free + what is sent -->
+<section class="shot" id="s5">
+  <div class="brand"><span class="mk"><svg width="24" height="24"><use href="#plus"/></svg></span>Prompt Memory</div>
+  <div class="cap">
+    <p class="step">05 · GET STARTED</p>
+    <h1>Free to start. <em>You decide what's sent.</em></h1>
+    <p class="sub">Sign in with Google for <b>15 free rewrites a day</b>, no card needed. Works in ChatGPT, Claude, Gemini, Perplexity and Grok.</p>
+  </div>
+  <div style="position:absolute; left:640px; top:96px; width:520px; border-radius:22px; background:#0f1211; border:1px solid rgba(255,255,255,.14); box-shadow:0 50px 100px -30px rgba(0,0,0,.85); padding:30px 32px">
+    <div style="display:flex; align-items:center; gap:12px; font-size:19px; font-weight:600"><span class="mk" style="width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#3cc6a3,#6a5ae0); display:grid; place-items:center"><svg width="22" height="22"><use href="#plus"/></svg></span>Prompt Memory</div>
+    <p style="margin-top:28px; font-size:30px; font-weight:700; letter-spacing:-.02em">Sign in to start</p>
+    <p style="margin-top:10px; font-size:18px; line-height:1.5; color:var(--text-2)">It's free: 15 rewrites a day, no key or card needed.</p>
+    <div style="margin-top:24px; height:56px; border-radius:14px; background:#fff; color:#1f1f1f; display:flex; align-items:center; justify-content:center; gap:12px; font-size:18px; font-weight:600">
+      <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
+      Continue with Google</div>
+    <p style="margin-top:16px; text-align:center; font-size:17px; color:var(--mint)">I have my own API key</p>
+    <div style="margin-top:28px; padding:20px 22px; border-radius:16px; background:rgba(80,200,168,.08); border:1px solid rgba(80,200,168,.3)">
+      <p style="font-size:17px; font-weight:600">What gets sent, and when</p>
+      <p style="margin-top:8px; font-size:17px; line-height:1.5; color:var(--text-2)">Nothing leaves your browser until you press <b style="color:var(--text)">⊕</b>. With your own key, the draft goes straight to that AI provider.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
