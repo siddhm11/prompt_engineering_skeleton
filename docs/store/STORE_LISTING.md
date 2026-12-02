@@ -18,17 +18,20 @@ Assets in this folder:
 | `logo-512.png` | 512×512 version of the mark | Your developer / Google profile picture |
 | `promo-small-440x280.png` | Small promo tile | Store listing → Small promo tile (required) |
 | `promo-marquee-1400x560.png` | Marquee tile | Store listing → Marquee promo tile (optional) |
+| `screenshots/` | The five 1280×800 screenshots | Store listing → Screenshots |
+
+The promo tiles come from `src/promo.html` (`python docs/store/src/render_promo.py`):
+the brand gradient, "Prompts that remember", and saved details feeding a
+rewrite. Google's rules for them: little text, works at half size, saturated
+colour filling the tile, crisp edges.
+
 The mark is the extension's own ⊕: the mint-to-violet tile with a white
 ringed plus, the same as its toolbar icon, the popup header and the privacy
 page. Source: `src/assets.html`; rerun `python docs/store/src/render_assets.py`
 after a change.
 
-`screenshot-1280x800.png`: one ready-made screenshot (Store listing →
-Screenshots): the real extension's card, with a rewrite, Replace draft, the
-other styles and the context it used, over a rough draft in a chat box. It
-was taken on the repo's test chat page, not on chatgpt.com, so it shows no
-site's branding. One is enough to submit; real-site shots (section 2) can be
-added later.
+`screenshot-1280x800.png`: the older single screenshot, a capture of the
+real card on the repo's test chat page. The five in `screenshots/` replace it.
 
 ---
 
@@ -46,40 +49,42 @@ added later.
 for the toolbar. The store title comes from the uploaded ZIP, so a rename
 needs a new version.)
 
-**Summary** (= manifest `description`, max 132 characters; already set on
-this branch; it used to say "Free, with your own API key", but 4.12.0 leads
-with Google sign-in) (107 characters):
+**Summary** (= manifest `description`, max 132 characters; set in 4.13.0, so
+it reaches the store with that upload) (128 characters):
 
-> Turn a rough draft into a clear prompt in one click, right in ChatGPT, Claude, Gemini, Perplexity and Grok.
+> Stop repeating yourself to AI. Press ⊕ and your rough draft becomes a clear prompt, with the details you've saved already in it.
 
-**Description** (plain text; the store does not render Markdown):
+**Description** (plain text; the store does not render Markdown). Google's
+advice: an overview paragraph, then a short list of main features; no
+superlatives, no competitors named, no symbols that distract. The first
+paragraph is what shows before "Read more". You can paste a new description
+in the dashboard at any time, without uploading a new ZIP:
 
 ```
-Type a rough draft in ChatGPT, Claude, Gemini, Perplexity or Grok and press the ⊕ button (or Ctrl+Shift+E). Prompt Memory rewrites it into a clearer prompt and shows it on a card beside the chat box, so you can read it before you use it. Replace your draft with it, or keep your own. Nothing is sent to the chat until you press send.
+Stop repeating yourself to AI. Prompt Memory is a context-aware prompt enhancer for ChatGPT, Claude, Gemini, Perplexity and Grok. Write a rough draft, press the ⊕ button, and it becomes a clear prompt that already includes the details you've saved, like your diet, your budget, your writing style or the tools you use at work. You read it first, then use it or keep your own. Nothing is sent to the chat until you press send.
 
-IT KEEPS YOUR MEANING
-It rewrites your request rather than answering it, and aims to keep your names, numbers, code and language (Hinglish included) as you gave them. Always read the rewrite before you send it.
+For example, "plan a goa trip 4 days" becomes a 4-day plan for a vegetarian traveller on your budget, and "why does my python thing keep saying keyerror" becomes a clear question asking for the simplest fix.
 
-TRY ANOTHER STYLE
-Shorter, More detail or Open-ended in one click. Every version stays on the card, so going back is free. Compare the rewrite with your original whenever you like.
+HOW IT WORKS
+1. Type the way you normally would. A messy draft is fine.
+2. Press ⊕ at the bottom corner of the chat, or Ctrl+Shift+E (Command+Shift+E on a Mac).
+3. Read the rewrite on the card beside the chat box. Replace your draft with it, or keep your own.
 
-YOUR SAVED PROMPTS, ONE // AWAY
-Save the prompts and details you keep retyping and type // in any chat to drop them in. Saved prompts can also shape a rewrite as context.
+MAIN FEATURES
+• Remembers what matters to you: save details once and Prompt Memory adds the ones that fit to your next rewrite. The card shows which saved details it used, and you can leave any of them out and rewrite again.
+• Try another version: Shorter, More detail or Open-ended, in one click. Every version stays on the card.
+• Keeps your meaning: it rewrites your request rather than answering it, and keeps your names, numbers, code and language (Hinglish included) as you wrote them.
+• Your favourite prompts, one // away: type // in any chat to drop in a saved prompt, or highlight text in a chat and choose Save as context.
+• Also included: a History of your rewrites, voice input (Alt+Shift+V, or Control+Shift+V on a Mac), and a thumbs up or down on each rewrite so it learns what works for you.
 
-SEE WHAT SHAPED A REWRITE
-The card names the saved prompts it used, including the ones Prompt Memory found by itself, and lets you rewrite again without any of them.
-
-ALSO
-Your rewrite History, voice input (Alt+Shift+V, or Control+Shift+V on a Mac), and a rating on each rewrite so it learns what works for you.
-
-FREE
-Sign in with Google for 15 free rewrites a day, your saved prompts and History on every computer. No card needed. Already have a Groq, Gemini or OpenRouter API key? Use it instead, with or without an account.
+FREE TO START
+Sign in with Google for 15 free rewrites a day, with your saved prompts and History on every computer. No card needed. Already have a Groq, Gemini or OpenRouter API key? Use it instead, with or without an account.
 
 YOUR DATA
-Nothing is sent until you press ⊕, and the first time you are told exactly what is sent. Signed in, your draft and a few recent messages from the chat go to our server and an AI provider, and your drafts and rewrites are kept in your History; you can turn chat context off. With your own key and no account, the draft goes straight from your browser to that provider. Prompt tracking is off unless you turn it on.
+Nothing is sent until you press ⊕, and the first time, you are told exactly what is sent. Signed in, your draft and a few recent messages from the chat go to our server and an AI provider, and your drafts and rewrites are kept in your History; you can turn chat context off. With your own key and no account, the draft goes straight from your browser to that provider. Prompt tracking is off unless you turn it on.
 Privacy policy: https://prompt-engineering-skeleton-seven.vercel.app/privacy
 
-Prompt Memory is independent and is not affiliated with OpenAI, Anthropic, Google, Perplexity or xAI.
+Always read a rewrite before you send it. Prompt Memory is independent and is not affiliated with OpenAI, Anthropic, Google, Perplexity or xAI.
 ```
 
 No user counts, testimonials or "10x better" claims: reviewers reject
@@ -91,17 +96,18 @@ unsupported claims.
 
 **Store icon:** `store-icon-128.png`
 
-**Screenshots** (1280×800 or 640×400, PNG/JPEG, up to 5). On the real sites,
-with the exact ZIP you upload, at 1280×800 (Chrome DevTools → device toolbar
-→ Responsive → 1280 × 800 → ⋮ → Capture screenshot). Harmless sample text
-only, never a real conversation:
+**Screenshots** (1280×800, 24-bit PNG, no alpha, up to 5): `screenshots/`, in
+this order. Source: `src/screens.html`; rerun `python docs/store/src/render_screens.py`
+(needs Chrome and Pillow) after a change. They redraw the real card at a size
+that reads in the store's carousel, with the extension's own labels; three
+labels are illustrations ("Your saved details" chips and "added to your
+prompt" on 1, the "3 versions" callout on 2).
 
-1. ChatGPT with a rough draft typed and the ⊕ in the corner.
-   Sample: `hw do i sort a list of dicts by a key in python, some dont have the key`
-2. The card showing the rewrite, with Replace draft and the Shorter / Open-ended buttons.
-3. The card's context list open, naming the saved prompts used.
-4. Claude or Gemini: `//` typed and the saved-prompt list at the cursor.
-5. The toolbar popup's "You're ready. Try it now" screen.
+1. `01-context-1280x800.png`: "Stop repeating yourself to AI." A Goa-trip draft picks up two saved details.
+2. `02-styles-1280x800.png`: "Not quite right? Try another version." A Python KeyError question, Shorter, 2 of 3.
+3. `03-save-as-context-1280x800.png`: "Save it once. Never type it again." Saving a writing style as context.
+4. `04-library-1280x800.png`: "Your favourite prompts, one // away." The // list.
+5. `05-get-started-1280x800.png`: "Free to start. You decide what's sent." Sign-in and what is sent.
 
 **Small promo tile:** `promo-small-440x280.png`
 **Marquee promo tile:** `promo-marquee-1400x560.png` (optional)
@@ -169,7 +175,7 @@ Give them a spare Google account; the main path needs sign-in.
 ```
 1. Install. A tab opens explaining what is sent. Choose Agree and continue, then Continue with Google (test account below). Alternatively choose "I have my own API key" and add a Groq key.
 2. Open https://chatgpt.com (or claude.ai, gemini.google.com). Type a harmless draft in the message box, for example: explain caching to a beginner. Do not send it.
-3. Press the ⊕ button at the bottom corner of the page, or Ctrl+Shift+E. A card shows the rewrite. Choose Replace draft to put it in the message box, or try Shorter / Open-ended. Nothing is sent to the chat site.
+3. Press the ⊕ button at the bottom corner of the page, or Ctrl+Shift+E (Command+Shift+E on a Mac). A card shows the rewrite. Choose Replace draft to put it in the message box, or try Shorter / Open-ended. Nothing is sent to the chat site.
 4. To delete the test account: toolbar icon → Delete account and data → type DELETE.
 Test account: <email> / <password>
 ```
