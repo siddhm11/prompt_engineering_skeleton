@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Source of the store promo tiles: promo-small-440x280.png and
+     promo-marquee-1400x560.png. Open with ?t=small or ?t=marquee.
+     Render: python docs/store/src/render_promo.py
+     Google's rules for these tiles: little text, works at half size,
+     saturated colour that fills the whole area, crisp edges, sits on light grey. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --mint: #50c8a8; --ink: #04211a; --warm: #e58a63; --violet: #6a5ae0; }
+  html, body { overflow: hidden; font-family: 'Geist', sans-serif; color: #fff; }
+  .tile { position: relative; overflow: hidden; display: none;
+    background:
+      radial-gradient(70% 90% at 100% 100%, rgba(106, 90, 224, 0.95), transparent 70%),
+      radial-gradient(60% 80% at 0% 0%, rgba(80, 220, 180, 0.9), transparent 70%),
+      linear-gradient(125deg, #2bb594 0%, #2f8fc4 52%, #5b4fd6 100%); }
+  .tile::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.13) 1px, transparent 0) 0 0 / 22px 22px;
+    mask-image: linear-gradient(90deg, transparent 20%, #000 80%); }
+  body.small #small, body.marquee #marquee { display: block; }
+
+  .mark { display: grid; place-items: center; background: #fff; box-shadow: 0 10px 30px -8px rgba(4, 33, 26, .45); }
+  .mark svg { display: block; }
+  .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+  /* Memory chips: the saved context that feeds a rewrite */
+  .chip { position: absolute; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    background: rgba(255,255,255,.95); color: var(--ink); font-weight: 600;
+    box-shadow: 0 12px 28px -10px rgba(4, 20, 40, .55); }
+  .chip i { flex: none; border-radius: 50%; }
+  .card { position: absolute; background: #0c0f0e; color: #eef2f0;
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 40px 70px -24px rgba(4, 10, 30, .75); }
+  .card .head { display: flex; align-items: center; font-family: 'Geist Mono', monospace; letter-spacing: .09em; color: #a7b0ac; }
+  .card .head b { border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(80,200,168,.2); }
+  .card mark { background: rgba(80,200,168,.2); color: #9ff0d8; border-radius: 4px; padding: 0 3px; }
+  .used { display: flex; align-items: center; color: #a7b0ac; border-top: 1px solid rgba(255,255,255,.1); }
+  .used span { color: var(--mint); }
+  .draft { position: absolute; background: rgba(8, 10, 9, .55); color: rgba(255,255,255,.75);
+    border: 1px solid rgba(255,255,255,.22); font-family: 'Geist Mono', monospace;
+    text-decoration: line-through; text-decoration-color: rgba(229,138,99,.9); }
+  svg.flow { position: absolute; inset: 0; pointer-events: none; }
+
+  /* ---------- small 440x280 ---------- */
+  #small { width: 440px; height: 280px; }
+  #small .mark { position: absolute; left: 28px; top: 28px; width: 54px; height: 54px; border-radius: 15px; }
+  #small h1 { position: absolute; left: 28px; top: 104px; width: 210px; font-size: 46px; line-height: .98; }
+  #small .name { position: absolute; left: 28px; bottom: 26px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  #small .card { left: 236px; top: 128px; width: 230px; padding: 16px 16px 0; border-radius: 16px; }
+  #small .card .head { gap: 7px; font-size: 10px; }
+  #small .card .head b { width: 7px; height: 7px; }
+  #small .lines { margin: 12px 0 14px; display: grid; gap: 8px; }
+  #small .lines p { height: 8px; border-radius: 4px; background: rgba(255,255,255,.26); }
+  #small .lines p.hl { background: var(--mint); }
+  #small .chip { font-size: 13px; padding: 8px 13px 8px 10px; border-radius: 999px; }
+  #small .chip i { width: 10px; height: 10px; }
+
+  /* ---------- marquee 1400x560 ---------- */
+  #marquee { width: 1400px; height: 560px; }
+  #marquee .brand { position: absolute; left: 96px; top: 86px; display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+  #marquee .mark { width: 64px; height: 64px; border-radius: 18px; }
+  #marquee h1 { position: absolute; left: 96px; top: 210px; width: 680px; font-size: 80px; line-height: 1; }
+  #marquee .sub { position: absolute; left: 98px; bottom: 96px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,.9); }
+  #marquee .chip { font-size: 20px; padding: 12px 20px 12px 15px; border-radius: 999px; }
+  #marquee .chip i { width: 13px; height: 13px; }
+  #marquee .draft { left: 790px; top: 70px; padding: 14px 20px; border-radius: 16px; font-size: 19px; }
+  #marquee .card { left: 790px; top: 272px; width: 520px; padding: 24px 26px 0; border-radius: 22px; }
+  #marquee .card .head { gap: 10px; font-size: 14px; }
+  #marquee .card .head b { width: 9px; height: 9px; }
+  #marquee .card .text { margin: 14px 0 18px; font-size: 21px; line-height: 1.5; }
+  #marquee .used { gap: 8px; padding: 14px 0 16px; font-size: 15px; }
+</style>
+</head>
+<body>
+<script>document.body.className = new URLSearchParams(location.search).get('t') || 'small';</script>
+
+<!-- the ⊕ mark, drawn so it stays crisp at any size -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc6a3"/><stop offset="1" stop-color="#6a5ae0"/></linearGradient>
+    <symbol id="plus" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="url(#g)" stroke-width="5"/><path d="M24 15v18M15 24h18" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<section class="tile" id="small">
+  <div class="mark"><svg width="36" height="36"><use href="#plus"/></svg></div>
+  <h1 class="serif">Prompts that remember.</h1>
+  <p class="name">Prompt Memory</p>
+
+  <svg class="flow" viewBox="0 0 440 280">
+    <path d="M330 52 C 330 90, 345 100, 350 128" stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <path d="M392 98 C 395 108, 392 118, 388 128" stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-dasharray="3 5" stroke-linecap="round"/>
+  </svg>
+  <div class="chip" style="left:262px; top:24px"><i style="background:var(--mint)"></i>FastAPI + Postgres</div>
+  <div class="chip" style="left:300px; top:70px"><i style="background:var(--warm)"></i>Code first</div>
+  <div class="card">
+    <p class="head"><b></b>REWRITE</p>
+    <div class="lines"><p class="hl" style="width:62%"></p><p style="width:92%"></p><p style="width:78%"></p><p class="hl" style="width:40%"></p></div>
+  </div>
+</section>
+
+<section class="tile" id="marquee">
+  <div class="brand"><div class="mark"><svg width="42" height="42"><use href="#plus"/></svg></div>Prompt Memory</div>
+  <h1 class="serif">Prompts that remember<br>your context.</h1>
+  <p class="sub">Context-aware prompt enhancer for ChatGPT, Claude &amp; Gemini</p>
+
+  <svg class="flow" viewBox="0 0 1400 560">
+    <path d="M880 126 C 880 190, 900 230, 920 270" stroke="rgba(255,255,255,.7)" stroke-width="2.5" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+    <path d="M1090 182 C 1080 215, 1070 240, 1060 270" stroke="rgba(255,255,255,.7)" stroke-width="2.5" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+    <path d="M1225 248 C 1225 255, 1222 262, 1218 270" stroke="rgba(255,255,255,.7)" stroke-width="2.5" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+  </svg>
+  <div class="draft">hw do i add auth to my api</div>
+  <div class="chip" style="left:1036px; top:128px"><i style="background:var(--mint)"></i>My stack: FastAPI + Postgres</div>
+  <div class="chip" style="left:1130px; top:196px"><i style="background:var(--warm)"></i>Show code first</div>
+  <div class="card">
+    <p class="head"><b></b>REWRITE · WITH YOUR CONTEXT</p>
+    <p class="text">Show me how to add JWT login to my <mark>FastAPI app with Postgres</mark>. <mark>Lead with the code</mark>, then explain each step briefly.</p>
+    <p class="used"><span>✦</span>Used 2 saved prompts</p>
+  </div>
+</section>
+</body>
+</html>
