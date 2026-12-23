@@ -137,7 +137,7 @@ for creditworthiness or lending.
 
 **Privacy policy URL:** `https://prompt-engineering-skeleton-seven.vercel.app/privacy`
 (deploy the website first; the page should say SayLess and "Last updated:
-October 20, 2026").
+December 23, 2026").
 
 ## 4. Distribution tab
 

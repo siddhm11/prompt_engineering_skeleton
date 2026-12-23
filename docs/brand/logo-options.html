@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Logo options for SayLess, shown at store and toolbar sizes.
+     Render: python docs/brand/render_logo_options.py -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1760px;background:#f3efe4;font-family:Geist,sans-serif;color:#121210;padding:56px 64px 64px;
+  background-image:radial-gradient(rgba(18,18,16,.13) 1.5px,transparent 1.8px);background-size:28px 28px}
+h1{font-family:"Bricolage Grotesque";font-size:60px;font-weight:800;letter-spacing:-.045em}
+h1 span{font-weight:400}
+.lede{font-size:21px;color:#4a4943;margin:8px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.opt{background:#fffdf6;border:3px solid #121210;border-radius:22px;box-shadow:7px 7px 0 #121210;padding:26px 26px 22px}
+.tag{font-family:"Geist Mono";font-size:15px;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.tag b{background:#121210;color:#c8ff3d;border-radius:6px;padding:2px 9px;font-weight:500}
+.opt h2{font-family:"Bricolage Grotesque";font-size:30px;font-weight:800;letter-spacing:-.04em;margin:10px 0 4px}
+.opt p{font-size:16.5px;line-height:1.45;color:#4a4943;min-height:72px}
+.row{display:flex;align-items:flex-end;gap:22px;margin-top:16px}
+.big svg{width:150px;height:150px;display:block}
+.sizes{display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;align-items:center;gap:14px;border-radius:10px;padding:9px 14px;border:2px solid #121210}
+.bar.light{background:#f1f3f4}.bar.dark{background:#202124}
+.bar svg{display:block}
+.bar .ph{width:16px;height:16px;border-radius:4px;background:#9aa0a6;opacity:.55}
+.lbl{font-family:"Geist Mono";font-size:12px;color:#7b796f;margin-top:4px}
+.pick{outline:4px solid #c8ff3d;outline-offset:-10px}
+</style></head><body>
+<h1>Say<span>Less</span> logo options</h1>
+<p class="lede">Each at store size, then 48, 32 and 16 px in a light and a dark Chrome toolbar, next to grey stand-in icons.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A. today: bubble with one dot -->
+    <symbol id="a" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#c8ff3d"/>
+      <path d="M38 30h52a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18H62l-24 18 4-18a18 18 0 0 1-22-18V48a18 18 0 0 1 18-18z" fill="#121210"/>
+      <circle cx="64" cy="58" r="11" fill="#c8ff3d"/>
+    </symbol>
+    <!-- B. S. lettermark -->
+    <symbol id="b" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#c8ff3d"/>
+      <text x="56" y="101" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="112" letter-spacing="-4" fill="#121210">S</text>
+      <circle cx="97" cy="92" r="12" fill="#ff5a36" stroke="#121210" stroke-width="4"/>
+    </symbol>
+    <!-- C. bubble that ends in a full stop -->
+    <symbol id="c" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#c8ff3d"/>
+      <path d="M38 30h52a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18H62l-24 18 4-18a18 18 0 0 1-22-18V48a18 18 0 0 1 18-18z" fill="#121210"/>
+      <rect x="36" y="52" width="36" height="12" rx="6" fill="#c8ff3d"/>
+      <circle cx="88" cy="58" r="8.5" fill="#ff5a36"/>
+    </symbol>
+    <!-- D. ink tile, lime S. (night version of B) -->
+    <symbol id="d" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#121210"/>
+      <text x="56" y="101" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="112" letter-spacing="-4" fill="#c8ff3d">S</text>
+      <circle cx="97" cy="92" r="12" fill="#ff5a36"/>
+    </symbol>
+    <!-- E. the plus in a bubble: the button you press -->
+    <symbol id="e" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#c8ff3d"/>
+      <path d="M38 30h52a18 18 0 0 1 18 18v20a18 18 0 0 1-18 18H62l-24 18 4-18a18 18 0 0 1-22-18V48a18 18 0 0 1 18-18z" fill="#121210"/>
+      <circle cx="64" cy="58" r="17" fill="none" stroke="#c8ff3d" stroke-width="6"/>
+      <path d="M64 48v20M54 58h20" stroke="#c8ff3d" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <!-- F. dumbbell: the heavy lifting -->
+    <symbol id="f" viewBox="0 0 128 128">
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="#c8ff3d"/>
+      <g transform="rotate(-24 64 64)" fill="#121210">
+        <rect x="30" y="59" width="68" height="10" rx="3"/>
+        <rect x="18" y="38" width="16" height="52" rx="5"/>
+        <rect x="34" y="46" width="9" height="36" rx="3"/>
+        <rect x="94" y="38" width="16" height="52" rx="5"/>
+        <rect x="85" y="46" width="9" height="36" rx="3"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grid" id="grid"></div>
+<script>
+const OPTS = [
+  ["a", "Today", "Bubble, one dot", "A chat bubble that says less: one dot where typing shows three. Clean, but it reads as “a chat app”, and the joke needs explaining."],
+  ["b", "Lettermark", "S.", "The name, cut to one letter and a full stop, the coral dot from “You mumble.” Owns the letter like Nike or Dell own theirs. Sharpest at 16 px.", true],
+  ["c", "Bubble", "Bubble with a full stop", "Today’s bubble, but the dot becomes a short line of text ending in a coral full stop: a message that says what it needs and stops."],
+  ["d", "Lettermark, night", "S. on ink", "B inverted: lime S on an ink tile. Pops hardest on a dark toolbar and matches the dark card the extension draws on chat pages."],
+  ["e", "Button", "⊕ in a bubble", "The button you actually press, in a chat bubble. Ties the icon to the product, but ⊕ alone is a common “add” symbol."],
+  ["f", "Pun", "Dumbbell", "“We do the heavy lifting.” Memorable and funny with the copy, but alone it can read as a fitness app."],
+];
+const use = (id, s) => `<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
+const ph = '<span class="ph"></span>';
+const bar = (id, cls) => `<div class="bar ${cls}">${ph}${ph}${use(id,16)}${ph}<span style="width:8px"></span>${use(id,32)}${use(id,48)}</div>`;
+document.getElementById("grid").innerHTML = OPTS.map(([id, tag, name, text, pick]) => `
+  <div class="opt${pick ? " pick" : ""}">
+    <div class="tag"><b>${id.toUpperCase()}</b>${tag}${pick ? " · my pick" : ""}</div>
+    <h2>${name}</h2><p>${text}</p>
+    <div class="row"><div class="big">${use(id,150)}</div>
+      <div class="sizes">${bar(id,"light")}${bar(id,"dark")}<div class="lbl">16 · 32 · 48 px</div></div></div>
+  </div>`).join("");
+</script>
+</body></html>
